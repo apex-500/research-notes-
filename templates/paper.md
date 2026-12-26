@@ -1,6 +1,6 @@
 # NNN · Paper title
 
-<!-- Copy this file to topic/NNN-short-name/README.md. Keep the number in the main index. -->
+<!-- Copy this file to notes/topic/NNN-short-name.md. Keep the number in the main index. -->
 
 Authors · Venue and year · Original paper · Official code if available
 
