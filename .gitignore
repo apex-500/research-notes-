@@ -1,0 +1,14 @@
+# Local reading material and private drafts
+*.pdf
+private/
+*.private.md
+.env
+.env.*
+
+# Local environments and notebook state
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
