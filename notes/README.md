@@ -4,7 +4,7 @@
 
 **Latent dynamics and planning**
 
-[World Models](world-models/001-world-models.md) · [PETS](world-models/002-pets.md) · [PlaNet](world-models/003-planet.md) · [Dreamer](world-models/004-dreamer.md) · [DreamerV3](world-models/005-dreamerv3.md)
+[World Models](world-models/001-world-models.md) · [PETS](world-models/002-pets.md) · [PlaNet](world-models/003-planet.md) · [Dreamer](world-models/004-dreamer.md) · [DreamerV3](world-models/005-dreamerv3.md) · [Planning limits](world-models/021-planning-limits.md)
 
 **Model error and task objectives**
 
@@ -12,7 +12,7 @@
 
 **Vision and robot actions**
 
-[DINO-WM](world-models/008-dino-wm.md) · [DreamZero](world-models/009-dreamzero.md) · [Completion-aware guidance](world-models/010-completion-aware-guidance.md) · [Diffusion Policy](generative-models/013-diffusion-policy.md) · [ACT](reinforcement-learning/014-act.md)
+[DINO-WM](world-models/008-dino-wm.md) · [DreamZero](world-models/009-dreamzero.md) · [Completion-aware guidance](world-models/010-completion-aware-guidance.md) · [When to Observe Again](world-models/022-when-to-observe-again.md) · [Diffusion Policy](generative-models/013-diffusion-policy.md) · [ACT](reinforcement-learning/014-act.md)
 
 **Generative models**
 
