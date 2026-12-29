@@ -7,7 +7,7 @@ What does a model need to predict to make good decisions?
 ## Reading list
 
 <details open>
-<summary><strong>Week 1</strong> · World models and planning</summary>
+<summary><strong>Week 1</strong> · World models and planning · 6 papers</summary>
 
 | # | Reading notes | Original paper | File |
 | ---: | --- | --- | :---: |
@@ -15,10 +15,6 @@ What does a model need to predict to make good decisions?
 | 002 | [PETS · Planning with probabilistic ensembles](notes/world-models/002-pets.md) | [NeurIPS 2018](https://arxiv.org/abs/1805.12114) | [`.md`](notes/world-models/002-pets.md) |
 | 003 | [PlaNet · Planning from pixels](notes/world-models/003-planet.md) | [ICML 2019](https://proceedings.mlr.press/v97/hafner19a.html) | [`.md`](notes/world-models/003-planet.md) |
 | 004 | [Dreamer · Learning in latent imagination](notes/world-models/004-dreamer.md) | [ICLR 2020](https://arxiv.org/abs/1912.01603) | [`.md`](notes/world-models/004-dreamer.md) |
-| 005 | [DreamerV3 · Control across domains](notes/world-models/005-dreamerv3.md) | [Nature 2025](https://doi.org/10.1038/s41586-025-08744-2) | [`.md`](notes/world-models/005-dreamerv3.md) |
-| 006 | [Value equivalence in model-based RL](notes/world-models/006-value-equivalence.md) | [NeurIPS 2020](https://arxiv.org/abs/2011.03506) | [`.md`](notes/world-models/006-value-equivalence.md) |
-| 007 | [A tight bound for the simulation lemma](notes/world-models/007-simulation-lemma.md) | [RLC 2024](https://arxiv.org/abs/2406.16249) | [`.md`](notes/world-models/007-simulation-lemma.md) |
-| 008 | [DINO-WM · Planning with visual features](notes/world-models/008-dino-wm.md) | [ICLR 2025](https://arxiv.org/abs/2411.04983) | [`.md`](notes/world-models/008-dino-wm.md) |
 | 009 | [DreamZero · Joint video and action prediction](notes/world-models/009-dreamzero.md) | [arXiv 2026](https://arxiv.org/abs/2602.15922) | [`.md`](notes/world-models/009-dreamzero.md) |
 | 010 | [CAG · Guiding actions toward task completion](notes/world-models/010-completion-aware-guidance.md) | [arXiv 2026](https://arxiv.org/abs/2610.01559) | [`.md`](notes/world-models/010-completion-aware-guidance.md) |
 
