@@ -12,11 +12,11 @@ What does a model need to predict to make good decisions?
 | # | Reading notes | Original paper | File |
 | ---: | --- | --- | :---: |
 | 001 | [World Models](notes/world-models/001-world-models.md) | [arXiv 2018](https://arxiv.org/abs/1803.10122) | [`.md`](notes/world-models/001-world-models.md) |
-| 002 | [PETS · Planning with probabilistic ensembles](notes/world-models/002-pets.md) | [NeurIPS 2018](https://arxiv.org/abs/1805.12114) | [`.md`](notes/world-models/002-pets.md) |
 | 003 | [PlaNet · Planning from pixels](notes/world-models/003-planet.md) | [ICML 2019](https://proceedings.mlr.press/v97/hafner19a.html) | [`.md`](notes/world-models/003-planet.md) |
-| 004 | [Dreamer · Learning in latent imagination](notes/world-models/004-dreamer.md) | [ICLR 2020](https://arxiv.org/abs/1912.01603) | [`.md`](notes/world-models/004-dreamer.md) |
 | 009 | [DreamZero · Joint video and action prediction](notes/world-models/009-dreamzero.md) | [arXiv 2026](https://arxiv.org/abs/2602.15922) | [`.md`](notes/world-models/009-dreamzero.md) |
 | 010 | [CAG · Guiding actions toward task completion](notes/world-models/010-completion-aware-guidance.md) | [arXiv 2026](https://arxiv.org/abs/2610.01559) | [`.md`](notes/world-models/010-completion-aware-guidance.md) |
+| 021 | [Planning limits of latent world models](notes/world-models/021-planning-limits.md) | [arXiv 2026](https://arxiv.org/abs/2609.39235) | [`.md`](notes/world-models/021-planning-limits.md) |
+| 022 | [When to Observe Again · Adaptive execution horizons](notes/world-models/022-when-to-observe-again.md) | [arXiv 2026](https://arxiv.org/abs/2612.24268) | [`.md`](notes/world-models/022-when-to-observe-again.md) |
 
 </details>
 
