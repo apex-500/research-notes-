@@ -2,9 +2,17 @@
 
 [Reading list](../README.md)
 
+## Ready
+
+**001 · World Models** · [MD](world-models/001-world-models.md) · [PDF](world-models/001-world-models.pdf)
+
+## Planned
+
+Each title opens a reading question.
+
 **Latent dynamics and planning**
 
-[World Models](world-models/001-world-models.md) · [PETS](world-models/002-pets.md) · [PlaNet](world-models/003-planet.md) · [Dreamer](world-models/004-dreamer.md) · [DreamerV3](world-models/005-dreamerv3.md) · [Planning limits](world-models/021-planning-limits.md)
+[PETS](world-models/002-pets.md) · [PlaNet](world-models/003-planet.md) · [Dreamer](world-models/004-dreamer.md) · [DreamerV3](world-models/005-dreamerv3.md) · [Planning limits](world-models/021-planning-limits.md)
 
 **Model error and task objectives**
 

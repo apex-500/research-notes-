@@ -1,44 +1,77 @@
 # 001 · World Models
 
-David Ha & Jürgen Schmidhuber · NeurIPS 2018 · [Paper](https://papers.nips.cc/paper/7512-recurrent-world-models-facilitate-policy-evolution.pdf) · [Interactive demo](https://worldmodels.github.io/)
+David Ha & Jürgen Schmidhuber · NeurIPS 2018 · [Two-page PDF](001-world-models.pdf) · [Paper](https://papers.nips.cc/paper/7512-recurrent-world-models-facilitate-policy-evolution.pdf) · [Demo](https://worldmodels.github.io/)
 
-## Problem
+**One model, two uses.** In Car Racing, prediction teaches the agent what to remember. In Doom, the predictions themselves become the environment where the agent learns to act.
 
-A single frame can show where a car is, but how fast is it approaching the next turn? Can an agent learn what to remember by trying to predict what it will see next?
+## 1. Problem
 
-## Idea
+A car is five metres from a turn. One second ago it was either six or fifteen metres away. The same distance now calls for different braking decisions. Can the agent learn to keep track of motion without receiving speed labels?
 
-The agent splits the work into three parts (§2, Figure 2).
+## 2. Idea
 
-| Part | What it does |
+The agent separates seeing, remembering and acting (§2, Figure 2).
+
+| Module | What it learns |
 | --- | --- |
-| Vision (VAE) | Compresses the current image into a short vector `z_t`. |
-| Memory (MDN-RNN) | Tracks past observations and actions to predict possible next vectors. |
-| Controller | Uses `z_t` and the memory `h_t` to choose an action. |
+| Vision · VAE | Compress a frame into a visual code. |
+| Memory · MDN-RNN | Use past observations and actions to predict the next code. |
+| Controller · C | Turn the current code and memory into an action. |
 
-## Mathematics
+## 3. Mathematics
 
-`p(z_next | z_t, a_t, h_t)` asks what the agent might see next, given what it sees now, what it does, and what it remembers. A Gaussian mixture can represent distinct possibilities, such as a monster firing a fireball or staying still.
+**What will the agent see next?** Let $z_t$ be the current code, $h_t$ the memory of earlier steps and $a_t$ the action. The model predicts a distribution over the next code.
 
-## Implementation
+$$
+p_\theta(z_{t+1} \mid z_t, a_t, h_t)
+$$
 
-The authors collected 10,000 episodes with random actions, trained Vision and Memory in sequence, then used CMA-ES to search for a controller with a high total reward.
+A monster may fire or stay still. An average of those outcomes could look like neither. The model uses five Gaussian components per coordinate, so it can put probability on several outcomes (arXiv, Appendix A.2).
 
-In Car Racing, the controller acts **before** Memory processes the current action. One step in pseudocode looks like this.
+**How does Memory learn?** Training rewards predictions that assign high density to the recorded next code. Adding the negative log densities gives the sequence loss.
+
+$$
+L = -\sum_{t=1}^{T-1} \log p_\theta(z_{t+1} \mid z_t, a_t, h_t)
+$$
+
+**How does the agent act?** In Car Racing the controller combines the current code and memory in one linear layer before bounding the controls.
+
+$$
+a_t = W_c [z_t, h_t] + b_c
+$$
+
+There are 32 visual features, 256 memory features and three outputs. Including one bias per output gives $3(32+256)+3=867$ parameters. The controller can use motion cues without testing several steering choices at each turn.
+
+## 4. Implementation
+
+The authors collected 10,000 episodes with random actions. They trained Vision on frames, then Memory on sequences of codes and actions. With both frozen, CMA-ES searched for controller parameters that earned high returns (Algorithm 1).
+
+**One training example.** To learn from nine frames, pair the first eight codes with eight actions. The targets are the last eight codes. Each target is one step ahead.
 
 ```python
-z = vision(frame)
-action = controller(z, memory)
-memory = update_memory(memory, z, action)
+# z has shape [batch, 9, 32], actions [batch, 8, 3]
+inputs = torch.cat([z[:, :-1], actions], dim=-1)
+targets = z[:, 1:]
 ```
 
-## My Thoughts
+The input has 35 features per step. Training feeds in recorded codes. In a dream rollout, the model samples a new code and feeds it back into the next step.
 
-**What changes between the two experiments?**
+## 5. My Thoughts
 
-- **Car Racing (§3, Table 1).** The original game supplies the next frame. Adding memory raised the average score from 632 to 906. The controller could use motion cues without simulating turns in advance.
-- **Doom (§4, Table 2).** The model generates the next observation and predicts when the episode ends. At low temperature (0.10), monsters failed to fire. The policy survived 2,086 steps on average in simulation but only 193 in the original game.
+**What did the experiments establish?** The scores below come from the paper (Tables 1–2). Car Racing measures reward. Doom counts survival steps.
 
-**Question for PlaNet:** What changes if the agent simulates several possible actions before choosing one?
+| Experiment | Comparison | Mean score |
+| --- | --- | --- |
+| Car Racing | Vision only / with memory | 632 / 906 |
+| Doom at 0.10 | Simulated / original game | 2,086 / 193 |
+| Doom at 1.15 | Simulated / original game | 918 / 1,092 |
 
-[Reading list](../../README.md) · [Compare with PlaNet](../world-models/003-planet.md) · [PIMIM](../../templates/paper.md)
+**Car Racing.** Memory helped. Would stacking a few recent frames give a similar gain? That comparison would help isolate the contribution of predictive training.
+
+**Doom.** At low sampling temperature, monsters failed to fire. A policy could survive without learning to dodge. Raising the temperature made practice harder and improved transfer here. At 1.30, the original-game score fell to 753 again.
+
+**A limit of reconstruction (§6).** The VAE could reproduce wall textures in Doom yet miss road tiles in Car Racing. A small detail can matter more for steering than a large patch of background. Would predicting reward help the encoder keep that detail?
+
+**Next question for PlaNet.** What changes if the agent simulates several action sequences before deciding which action to take?
+
+[Reading list](../../README.md) · [Topics](../README.md) · [PlaNet reading question](003-planet.md)
